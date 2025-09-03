@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./lib/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wdth,wght@0,75,100..900;1,75,100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: rgb(32, 31, 31);
+            color: #fff;
+        }
+        .plat {
+            font-size: 48px;
+            font-weight: 300;
+        }
+        nav button {
+            padding: 6px;
+        }
+        .btn-success {
+            margin: 0 12px;
+        }
+        .btn-outline-secondary {
+            width: 40px;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .titulo img {
+            margin-top: 12px;
+            width: 48px;
+            height: 48px;
+            filter: brightness(0) saturate(100%) invert(39%) sepia(54%) saturate(1069%) hue-rotate(264deg) brightness(100%) contrast(95%);
+        }
+        .titulo {
+            display: flex;
+        }
+        h1{
+            padding-top: 10px;
+        }
+        .above-car h2 {
+            color: rgb(208, 101, 208);
+        }   
+        .above-car {
+            text-align: center;
+            margin: 50px 0;
+        }
+        .above-car ul {
+            display: inline-block;
+            margin: 0 auto;
+            padding-left: 0;
+            list-style-position: inside;
+        }
+        .above-car ul li {
+            text-align: left;
+        }
+        #carousel {
+            margin: 0 auto;
+            width: 100%;
+        }
+        #carousel .carousel-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        #carousel .carousel-item img {
+            height: 100%;
+            width: 100%;
+            display: block;
+        }
+        #carousel h2 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        p {
+            text-align: center;
+            margin: 40px 40px;
+        }
+        .card-img-overlay, .card .list-group-item {
+            color: #fff;
+        }
+        .card-img-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .card .list-group-item {
+            background-color: transparent;
+        }
+        .card img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        .card {
+            width: 328px;
+            max-width: 300px;
+            max-height: 400px;
+            margin: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            z-index: 10; 
+            cursor: pointer;
+        }
+        .overview {
+            margin-top: 10px;
+            position: absolute; bottom: 10px; right: 10px;
+        }
+        .add {
+            position: absolute; bottom: 10px; left: 10px;
+            color: #fff;
+            text-decoration: none;
+        }
+        .card-title {
+            margin-top: 30px;
+            margin-bottom: 12px;
+        }
+        .list-group {
+            position: absolute; bottom: 50px;
+        }
+        .game-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 32%);
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+            margin-left: 84px;
+        }
+        .games-tab-title {
+            position: relative;
+            display: inline-block;
+            font-size: 48px;
+            font-weight: 300;
+            color: rgb(199, 74, 199);
+            margin-top: 80px;
+        }
+        .games-tab::after {
+            content: "";
+            display: block;
+            width: 300px;
+            border-bottom: 2px solid rgb(199, 74, 199);
+            margin: 0 auto; 
+        }
+        .games-tab {
+            text-align: center;
+        }
+        @media screen and (max-width: 640px) {
+            body {
+                overflow-x: hidden;
+            }
+            .container {
+                max-width: 100%;
+                margin: 0 auto;
+                padding: 0 12px;
+            }
+            .btn-success {
+                margin-left: 50px;
+            }
+            .titulo {
+                margin: 12px 0;
+            }
+            header {
+                display: block;
+                padding: 0 12px;
+            }
+            .above-car ul li {  
+                font-size: 15px;
+            }
+            #carousel .carousel-item {
+                display: block;
+                height: auto;
+                border-radius: 0px;
+            }
+            #carousel h2 {
+                font-size: 16px;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            }
+            .card {
+                height: 320px;
+                width: 250px;
+                margin: 20px auto;
+            }
+            .game-cards {
+                display: block;
+                width: fit-content;
+                padding: 0 12px;    
+                margin: 0 auto;
+            }
+        }
+        @media screen and (min-width: 641px) and (max-width: 1023px) {
+            .nav button {
+                margin-left: 10px;
+            }
+            #carousel .carousel-item {
+                height: auto;
+            }
+            #carousel .carousel-item img {
+                height: 100%;
+                width: 100%;
+                display: block;
+            }
+            .game-cards {
+                grid-template-columns: repeat(2, 48.9%);
+                margin-left: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="titulo">
+                <img src=".//imagens/diamanteLogo.webp">
+                <h1><span class="plat">Platinum</span>.com</h1>
+            </div>
+            <nav class="nav">
+                <button class="btn btn-outline-secondary">
+                    <i class="bi bi-search"></i>
+                </button>
+                <button class="btn btn-success" type="button">Create Account</button>
+                <button class="btn btn-primary" type="button">Log in</button>
+            </nav>
+        </header>
+    </div>
+        <div class="container">
+            <div class="above-car">
+                <h2>Track what you're playing, discover new games.</h2>
+            <ul>
+                <li>Catalog your gaming collection.</li>
+                <li>Import and conquer your Steam games.</li>
+                <li>See if a potential game purchase is worth your hard earned money.</li>
+                <li>Find out just how long that backlog will take to complete.</li>
+                <li>Estimate how much longer your current game will last.</li>
+                <li>Compare your game times to other players.</li>
+            </ul>
+            </div>
+            <div id="carousel" class="carousel carousel-fade slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div data-bs-interval="3000" class="carousel-item active">
+                        <img src="./imagens/expedition33carousel.jpg">
+                        <div class="carousel-caption">
+                            <h2>Clair Obscur:Expedition 33</h2>
+                        </div>
+                    </div>
+                    <div data-bs-interval="3000" class="carousel-item">
+                        <img src="./imagens/subnauticacarousel.png">
+                        <div class="carousel-caption">
+                            <h2>Subnautica</h2>
+                        </div>
+                    </div>
+                    <div data-bs-interval="3000" class="carousel-item">
+                        <img src="./imagens/reddead2carousel.jpg">
+                        <div class="carousel-caption">
+                            <h2>Red Dead Redemption 2</h2>
+                        </div>
+                    </div>
+                    <div data-bs-interval="3000" class="carousel-item">
+                        <img src="./imagens/straycarousel.png">
+                        <div class="carousel-caption">
+                            <h2>Stray</h2>
+                        </div>
+                    </div>
+                    <div data-bs-interval="3000" class="carousel-item">
+                        <img src="./imagens/nierautomatacarousel.jpg">
+                        <div class="carousel-caption">
+                            <h2>Nier:Automata</h2>
+                        </div>
+                    </div>
+                </div>
+                <button data-bs-target="#carousel" data-bs-slide="prev" class="carousel-control-prev" type="button">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button data-bs-target="#carousel" data-bs-slide="next" class="carousel-control-next" type="button">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carousel" class="active" data-bs-slide-to="0"></button>
+                    <button type="button" data-bs-target="#carousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#carousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#carousel" data-bs-slide-to="4"></button>
+                </div>
+            </div>
+            <div class="games-tab"><h2 class="games-tab-title">Games</h2></div>
+            <div class="game-cards">
+                <div class="card">
+                    <img src="./imagens/expedition33card.jpg">
+                    <div class="card-img-overlay">
+                        <h3 class="card-title">Clair Obscur: Expedition 33</h3>
+                        <h6 class="card-subtitle">Difficulty: 4/10</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Main Story - 28½ Hours</li>
+                            <li class="list-group-item">Main + Extra - 43½ Hours</li>
+                            <li class="list-group-item">Completionist - 65½ Hours</li>
+                        </ul>
+                        <a class="add" href="#">Add to Profile</a>
+                        <button class="btn btn-primary overview" type="button">Overview</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="./imagens/subnauticacard.jpeg">
+                    <div class="card-img-overlay">
+                        <h3 class="card-title">Subnautica</h3>
+                        <h6 class="card-subtitle">Difficulty: 6/10</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Main Story - 30 Hours</li>
+                            <li class="list-group-item">Main + Extra - 42½ Hours</li>
+                            <li class="list-group-item">Completionist - 52½ Hours</li>
+                        </ul>
+                        <a class="add" href="#">Add to Profile</a>
+                        <button class="btn btn-primary overview" type="button">Overview</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="./imagens/reddead2card.jpg">
+                    <div class="card-img-overlay">
+                        <h3 class="card-title">Red Dead Redemption 2</h3>
+                        <h6 class="card-subtitle">Difficulty: 8/10</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Main Story - 50½ Hours</li>
+                            <li class="list-group-item">Main + Extra - 84 Hours</li>
+                            <li class="list-group-item">Completionist - 189 Hours</li>
+                        </ul>
+                        <a class="add" href="#">Add to Profile</a>
+                        <button class="btn btn-primary overview" type="button">Overview</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="./imagens/straycard.jpg">
+                    <div class="card-img-overlay">
+                        <h3 class="card-title">Stray</h3>
+                        <h6 class="card-subtitle">Difficulty: 2/10</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Main Story - 5 Hours</li>
+                            <li class="list-group-item">Main + Extra - 6½ Hours</li>
+                            <li class="list-group-item">Completionist - 10 Hours</li>
+                        </ul>
+                        <a class="add" href="#">Add to Profile</a>
+                        <button class="btn btn-primary overview" type="button">Overview</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="./imagens/nierautomatacard.png">
+                    <div class="card-img-overlay">
+                        <h3 class="card-title">Nier: Automata</h3>
+                        <h6 class="card-subtitle">Difficulty: 7/10</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Main Story - 21 Hours</li>
+                            <li class="list-group-item">Main + Extra - 37½ Hours</li>
+                            <li class="list-group-item">Completionist - 61½ Hours</li>
+                        </ul>
+                        <a class="add" href="#">Add to Profile</a>
+                        <button class="btn btn-primary overview" type="button">Overview</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</body>
+
+
+    <script src="lib/bootstrap.bundle.min.js"></script>
+</html>
